@@ -363,6 +363,11 @@ function normalizeHeaderName(name: string): { field: FilterConditionField; heade
 
 function parseAtom(raw: string): FilterCondition | null {
   let s = raw.trim();
+
+  if (s === 'true') {
+    return { field: 'all', comparator: 'any', value: '' };
+  }
+
   let negated = false;
 
   if (/^not\b/.test(s)) {

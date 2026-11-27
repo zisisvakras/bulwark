@@ -72,6 +72,19 @@ describe('external rule preservation (issue #201)', () => {
       expect(rule.actions[0]).toEqual({ type: 'move', value: 'Newsletters' });
     });
 
+    it('reads "if true" as an every-message condition', () => {
+      const result = parseScript(`
+        require ["fileinto"];
+        if true {
+          fileinto "INBOX";
+        }
+      `);
+
+      expect(result.rules[0]?.conditions).toEqual([
+        { field: 'all', comparator: 'any', value: '' },
+      ]);
+    });
+
     it('labels rules near a Nextcloud marker comment', () => {
       const script = `require ["fileinto"];\n\n# Nextcloud Mail - begin\nif header :contains "Subject" "invoice" {\n    fileinto "Finance";\n}\n# Nextcloud Mail - end\n`;
       const result = parseScript(script);
